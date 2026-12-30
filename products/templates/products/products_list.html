@@ -1,36 +1,39 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Products</title>
-</head>
-<body>
+{% extends "products/base.html" %}
 
-    <h1>Our Products</h1>
+{% block title %}
+Products - Django Quest
+{% endblock %}
 
-    {% if products %}
-        {% for product in products %}
+{% block content %}
 
-            <div>
-                <h2>{{ product.title }}</h2>
+<h1>Our Products</h1>
 
-                <p>{{ product.content }}</p>
+{% if products %}
 
-                <small>
-                    Created on:
-                    {{ product.created_at|date:"F j, Y" }}
-                </small>
-            </div>
+    {% for product in products %}
 
-            <hr>
+        <h2>
+            <a href="{% url 'product_detail' product.id %}">
+                {{ product.title }}
+            </a>
+        </h2>
 
-        {% endfor %}
+        <p>{{ product.content }}</p>
 
-    {% else %}
-        <p>No products found. Please add products from the admin panel.</p>
-    {% endif %}
+        <p>
+            <strong>Created At:</strong>
+            {{ product.created_at|date:"F j, Y" }}
+        </p>
 
-</body>
-</html>
+        <hr>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>No products available yet. Add some from the admin panel!</p>
+
+{% endif %}
+
+{% endblock %}
