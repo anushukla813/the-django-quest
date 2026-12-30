@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products</title>
+</head>
+<body>
+
+    <h1>Our Products</h1>
+
+    {% if products %}
+        {% for product in products %}
+
+            <div>
+                <h2>{{ product.title }}</h2>
+
+                <p>{{ product.content }}</p>
+
+                <small>
+                    Created on:
+                    {{ product.created_at|date:"F j, Y" }}
+                </small>
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+        <p>No products found. Please add products from the admin panel.</p>
+    {% endif %}
+
+</body>
+</html>
