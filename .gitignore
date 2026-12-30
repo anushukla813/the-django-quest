@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .DS_Store
 .env
+db.sqlite3git add .gitignore manage.py django_project/
+git status
