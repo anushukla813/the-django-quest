@@ -1,0 +1,24 @@
+{% extends "products/base.html" %}
+
+{% block title %}
+Home - Django Quest
+{% endblock %}
+
+{% block content %}
+
+<h1>Welcome to your Django Quest project! 🚀</h1>
+
+<p>Your Django project now uses a shared base layout and real templates.</p>
+
+<p>Next steps you can try:</p>
+
+<ul>
+    <li>
+        <a href="{% url 'product_list' %}">View your products</a>
+    </li>
+    <li>
+        <a href="/admin/">Add or edit products in the Django admin</a>
+    </li>
+</ul>
+
+{% endblock %}
